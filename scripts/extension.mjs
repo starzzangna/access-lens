@@ -1,4 +1,5 @@
 import { build } from "vite";
+import pkg from "../package.json" with { type: "json" };
 import { cp, mkdir, writeFile, copyFile, readdir } from "node:fs/promises";
 await mkdir("extension", { recursive: true });
 await build({
@@ -31,7 +32,7 @@ await writeFile(
       manifest_version: 3,
       name: "AccessLens",
       description: "열린 페이지의 접근성 문제를 찾고 수정 전후를 비교합니다.",
-      version: "1.0.0",
+      version: pkg.version,
       minimum_chrome_version: "116",
       permissions: ["activeTab", "scripting", "sidePanel"],
       action: { default_title: "AccessLens 열기" },
