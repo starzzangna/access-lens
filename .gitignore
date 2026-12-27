@@ -1,0 +1,10 @@
+node_modules/
+dist/
+extension/
+test-results/
+playwright-report/
+.tmp/
+.env*
+*.log
+*.zip
+.pnpm-store/

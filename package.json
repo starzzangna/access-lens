@@ -1,0 +1,35 @@
+{
+  "name": "access-lens",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 4250",
+    "build": "vite build && node scripts/extension.mjs",
+    "preview": "vite preview --host 127.0.0.1 --port 4251",
+    "lint": "biome lint src tests scripts vite.config.ts playwright.config.ts",
+    "typecheck": "tsc --noEmit",
+    "unit": "node --test tests/*.test.ts",
+    "test": "playwright test",
+    "verify": "pnpm lint && pnpm typecheck && pnpm unit && pnpm build && pnpm test"
+  },
+  "dependencies": {
+    "axe-core": "4.14.1",
+    "lucide-react": "0.577.0",
+    "pretendard": "1.3.9",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tabbable": "6.3.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@playwright/test": "1.66.1",
+    "@types/chrome": "^0.1.30",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "~5.9.3",
+    "vite": "8.4.4"
+  }
+}

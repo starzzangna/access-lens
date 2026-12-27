@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StayFlow · 숙소 상세</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 "Pretendard Variable",sans-serif;color:#152637;background:white}header,section,footer,.row,button,nav,.brand{display:flex;align-items:center}header,section,footer,.row{justify-content:space-between}main{padding:0 5% 30px}header{height:67px}nav{gap:22px;font-size:13px;font-weight:600;color:#344659}.brand{gap:6px;font-size:21px;font-weight:800;letter-spacing:-1px;color:#087769}.brand svg{width:27px}img{width:100%;object-fit:cover;display:block;height:clamp(145px,33vw,230px);border-radius:13px}button{font:inherit;font-weight:600;background:white;border:1px solid #d8dfe5;border-radius:10px;justify-content:center;cursor:pointer;color:inherit;min-height:40px;padding:0 12px;gap:5px}button:hover{background:#effaf7}button:focus-visible{outline:3px solid #5345ef;outline-offset:3px}button svg{width:19px}.wish{border-radius:50%;padding:0;width:41px;flex-shrink:0}.wish[aria-pressed=true]{color:#b52243}.wish[aria-pressed=true] svg{fill:#f9b3c4}section{padding:19px 0 15px}h1{font-size:clamp(19px,4.1vw,26px);letter-spacing:-.04em;margin:0 0 5px}p{margin:0;font-size:14px}#place{color:#a4adb7}#place.fixed{color:#475569}.rating{font-size:13px;font-weight:600}.rating span{color:#b35c00}.rating b{color:#667085;font-weight:500}footer{margin-top:18px;border-top:1px solid #e3e8ed;padding-top:16px;font-size:14px}footer strong{font-size:22px}footer button{background:#09796d;color:white;padding:0 22px;height:44px;border:none}footer button:hover{background:#126358}.infos{font-size:13px}.infos button{border:0;background:#f1f4f6;min-height:35px}#booking,#amenities{margin-top:13px;padding:10px;background:#f3faf8;border-radius:8px}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}:focus-visible{outline:3px solid #5345ef;outline-offset:3px}@media(max-width:430px){nav{gap:10px;font-size:12px}.brand{font-size:18px}#features{padding:4px 7px;font-size:12px}.rating{font-size:12px}footer button{padding:0 12px}footer strong{font-size:19px}#place{font-size:12px}}
+</style></head>
+<body>
+<main>
+<header>
+<div class="brand"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><path d="M3 16V9l13-7 13 7v8M3 20q6-4 13 0t13 0M3 27q6-4 13 0t13 0"/></svg>StayFlow</div>
+<nav><a id="room" href="#name">숙소 정보</a><a id="price" href="#reserve">예약하기</a></nav>
+</header>
+<img id="cover" src="./ocean.webp" width="800" height="300">
+<section>
+<div><h1 id="name">제주 오션뷰 리조트</h1><p id="place">제주 서귀포시 · 리조트 · 오션뷰</p></div>
+<button type="button" id="wish" aria-pressed="false" class="wish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 21 3 12C-3 4 7 0 12 6 17 0 27 4 21 12Z"/></svg></button>
+</section>
+<div class="row infos"><div class="rating"><span>★</span> 4.92 <b>후기 128개</b></div><button id="features" type="button" aria-expanded="closed" aria-controls="amenities">편의시설 보기 ⌄</button></div>
+<p id="amenities" hidden>야외 수영장 · 무료 주차 · 와이파이</p>
+<footer><div><strong>₩189,000</strong> / 1박</div><button type="button" id="reserve" aria-controls="booking" aria-expanded="false">객실 선택</button></footer>
+<p id="booking" hidden>디럭스 더블 · 성인 2인 기준 · 예제 화면에서는 예약할 수 없습니다.</p>
+</main>
+<script type="module" src="./src/sample.ts"></script>
+</body></html>
