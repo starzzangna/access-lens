@@ -41,6 +41,8 @@ pnpm dev
 
 ## 배포
 
+공개 데모를 다시 검증하려면 PowerShell에서 `$env:TEST_PAGES="1"`을 설정한 뒤 `pnpm test`를 실행하세요. 테스트가 끝나면 `Remove-Item Env:TEST_PAGES`로 환경 변수를 해제하세요. 공개 모드에서는 로컬 서버를 띄우지 않고 웹 테스트만 수행합니다.
+
 main 브랜치에 변경을 올리면 GitHub Actions에서 의존성을 잠금 파일 기준으로 설치하고 검증합니다. 테스트를 통과한 빌드에 확장 프로그램 ZIP을 추가해 GitHub Pages로 배포합니다. 포크한 저장소에서는 Pages의 배포 소스를 GitHub Actions로 지정하세요.
 
 ## 설계와 한계

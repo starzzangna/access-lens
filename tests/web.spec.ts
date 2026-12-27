@@ -4,7 +4,7 @@ import { test, expect, type Page } from "@playwright/test";
 const btn = (p: Page, name: string | RegExp) =>
   p.getByRole("button", { name, exact: typeof name === "string" });
 async function ready(p: Page) {
-  await p.goto("/");
+  await p.goto("./");
   await expect(btn(p, /자동 오류 4/)).toBeVisible();
 }
 test("예제는 실제 DOM에서 네 가지 오류를 감지하고 수정 전후를 구분한다", async ({ page }) => {
@@ -86,7 +86,7 @@ test("첫 문서가 로드되지 않아도 다시 시도하면 검사 복구", a
     (r) => r.fulfill({ status: 503, body: "Unavailable", contentType: "text/html" }),
     { times: 1 },
   );
-  await page.goto("/");
+  await page.goto("./");
   await expect(page.getByRole("alert")).toBeVisible();
   await btn(page, "다시 시도").click();
   await expect(btn(page, /자동 오류 4/)).toBeVisible();
@@ -118,7 +118,7 @@ test("수정 조합 16가지에서 미수정 규칙만 남는다", async ({ page
   const rules = ["aria-valid-attr-value", "button-name", "color-contrast", "image-alt"];
   for (let mask = 0; mask < 16; mask++) {
     const fixed = rules.filter((_, index) => mask & (1 << index));
-    await page.goto(`/sample.html?fix=${fixed.join(",")}`);
+    await page.goto(`./sample.html?fix=${fixed.join(",")}`);
     const remaining = await page.evaluate(async () => {
       await document.fonts.ready;
       const result = await window.accessLens?.({ kind: "scan" });
@@ -136,9 +136,9 @@ test("엔진은 검사 시 불러오고 첫 다운로드 실패 후 재시도할
     if (requests === 1) await route.abort();
     else await route.continue();
   });
-  await page.goto("/sample.html");
+  await page.goto("./sample.html");
   expect(requests).toBe(0);
-  await page.goto("/");
+  await page.goto("./");
   await expect(page.getByRole("alert")).toContainText("검사 엔진");
   await btn(page, "다시 시도").click();
   await expect(btn(page, /자동 오류 4/)).toBeVisible();

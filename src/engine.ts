@@ -45,6 +45,8 @@ function mark(items: Element[], one: boolean) {
         style = boxes[i].style;
       const tag = boxes[i].firstElementChild as HTMLElement;
       const inside = one && r.height > 85 && r.width > 100;
+      // 작은 요소 위에 라벨을 올리면 이웃 문구를 가리므로 테두리만 표시합니다.
+      tag.hidden = one && !inside;
       tag.style.top = inside ? "5px" : `${r.top >= 24 ? -22 : r.height + 2}px`;
       tag.style.left = inside
         ? "6px"
